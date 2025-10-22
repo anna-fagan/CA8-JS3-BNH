@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="author" content="Anna Fagan">
+    <title>Javascript Bear Ninja Hunter</title>
+  </head>
+  <body>
+    <h2 id="error">Invalid Input</h2>
+    <h2 id="play-again">Press F5 to Play again</h2>
+    <p id="demo"></p>
+    <p id="result"></p>
+    <script type="text/javascript">
+      // Setting empty var for results of comparison
+      let result;
+      // setting a value for the while loop to ensure it runs at the very least once
+      let repeatVal = 'yes';
+      // Establishing prompt for getting name of user
+      let username = prompt('To continue, please enter your name: ');
+      if (username != null){
+        // Posting the response as an alert using the uname variable and posting it to the console log as well
+        let nanswer = `Hi ${username}, let\'s play!`;
+        console.log(nanswer);
+        alert(`${nanswer}`);
+        while (repeatVal == 'yes'){
+          // Make an array to get the computer choices
+          const cChoices= ['bear','ninja','hunter'];
+          // Generate a random number to put into the array
+          randomNumber= Math.floor(Math.random()*3);
+          // Set cChoice to name in array that corresponds to int
+          compChoice= cChoices[randomNumber];
+          // Asking for a choice of Bear, Ninja, or Hunter
+          let choice = prompt('Who are you: Bear, Ninja, or Hunter?');
+          choiceLower=choice.toLowerCase();
+          if (choiceLower === 'bear'|| choiceLower ==='ninja'|| choiceLower ==='hunter'){
+            // Creating logic where each case is a user choice and then compares that to the computer choice
+            switch (choice){
+              case 'bear':
+                if (compChoice ==='ninja'){
+                  result='win';
+                } else if (compChoice ==='hunter'){
+                  result='lose';
+                } else{
+                  result='tie';
+                }
+                break;
+              case 'ninja':
+                if (compChoice ==='ninja'){
+                  result='tie';
+                } else if (compChoice ==='hunter'){
+                  result='win';
+                } else{
+                  result='lose';
+                }
+                break;
+              case 'hunter':
+                if (compChoice ==='ninja'){
+                  result='lose';
+                } else if (compChoice ==='hunter'){
+                  result='tie';
+                } else{
+                  result='win';
+                }
+                break;
+              }
+              // Posting choice to the console and changing the html p tag to reflect the console log
+              document.getElementById("error").innerHTML = ''
+              document.getElementById("play-again").innerHTML =''
+              let achoice = `${username}!, You picked ${choice}! The computer picked ${compChoice}!`;
+              console.log(achoice);
+              document.getElementById("demo").innerHTML = `${achoice}`;
+              let rOutput = `You ${result}!`;
+              console.log(rOutput);
+              // Put out both answers as an alert
+              alert(achoice + '' + rOutput);
+              // Change p tag to the answer
+              document.getElementById("result").innerHTML = `${rOutput}`;
+              // Prompt for play again
+              let playAgain=prompt('Would you like to play again, Yes or No?');
+              // ensure answer is lower case
+              let againLower = playAgain.toLowerCase();
+              if (againLower='yes'){
+                let repeatVal = 'yes';
+                break;
+              }else if(againLower='no'){
+                repeatVal='no';
+                break;
+              }else{
+                repeatVal='no'
+                document.getElementById("error").innerHTML = 'Invalid Data Entry'
+                document.getElementById("play-again").innerHTML ='Please Press F5 to play again'
+                break;
+              }
+          }else{
+            document.getElementById("error").innerHTML = 'Invalid Data Entry'
+            document.getElementById("play-again").innerHTML ='Please Press F5 to play again'
+            break;
+          }
+        }
+      } else{
+        document.getElementById("play-again").innerHTML ='Please Press F5 to play again'
+      }
+    </script>
+  </body>
