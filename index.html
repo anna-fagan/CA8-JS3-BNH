@@ -8,33 +8,47 @@
     <title>Javascript Bear Ninja Hunter</title>
   </head>
   <body>
-    <h2 id="error">Invalid Input</h2>
-    <h2 id="play-again">Press F5 to Play again</h2>
+    <h2 id="error"></h2>
+    <h2 id="play-again"></h2>
     <p id="demo"></p>
     <p id="result"></p>
     <script type="text/javascript">
       // Setting empty var for results of comparison
       let result;
+
       // setting a value for the while loop to ensure it runs at the very least once
       let repeatVal = 'yes';
+
       // Establishing prompt for getting name of user
       let username = prompt('To continue, please enter your name: ');
-      if (username){
+
+      if (username != null){
+
         // Posting the response as an alert using the uname variable and posting it to the console log as well
         let nanswer = `Hi ${username}, let\'s play!`;
         console.log(nanswer);
         alert(`${nanswer}`);
+
+        // Set up a while loop to repeat the game if user says yes
         while (repeatVal == 'yes'){
+
           // Make an array to get the computer choices
           const cChoices= ['bear','ninja','hunter'];
+
           // Generate a random number to put into the array
           randomNumber= Math.floor(Math.random()*3);
+
           // Set cChoice to name in array that corresponds to int
           compChoice= cChoices[randomNumber];
+
           // Asking for a choice of Bear, Ninja, or Hunter
           let choice = prompt('Who are you: Bear, Ninja, or Hunter?');
+
+          // ensure choice is in lower case to run correctly through switch
           choiceLower=choice.toLowerCase();
+
           if (choiceLower === 'bear'|| choiceLower ==='ninja'|| choiceLower ==='hunter'){
+
             // Creating logic where each case is a user choice and then compares that to the computer choice
             switch (choice){
               case 'bear':
@@ -73,14 +87,20 @@
               document.getElementById("demo").innerHTML = `${achoice}`;
               let rOutput = `You ${result}!`;
               console.log(rOutput);
+
               // Put out both answers as an alert
               alert(achoice + '' + rOutput);
+
               // Change p tag to the answer
               document.getElementById("result").innerHTML = `${rOutput}`;
+
               // Prompt for play again
               let playAgain=prompt('Would you like to play again, Yes or No?');
+
               // ensure answer is lower case
               let againLower = playAgain.toLowerCase();
+              
+              // Ensure the answer is yes, else break the loop
               if (againLower='yes'){
                 let repeatVal = 'yes';
                 break;
@@ -88,19 +108,23 @@
                 repeatVal='no';
                 break;
               }else{
-                repeatVal='no'
-                document.getElementById("error").innerHTML = 'Invalid Data Entry'
-                document.getElementById("play-again").innerHTML ='Please Press F5 to play again'
+                // setting up response for invalid data entered (not yes or no)
+                repeatVal='no';
+                document.getElementById("error").innerHTML = 'Invalid Data Entry';
+                document.getElementById("play-again").innerHTML ='Please Press F5 to play again';
                 break;
               }
           }else{
-            document.getElementById("error").innerHTML = 'Invalid Data Entry'
-            document.getElementById("play-again").innerHTML ='Please Press F5 to play again'
+            // set h2's to reflect invalid data entry
+            document.getElementById("error").innerHTML = 'Invalid Data Entry';
+            document.getElementById("play-again").innerHTML ='Please Press F5 to play again';
             break;
           }
+          break;
         }
-      } else{
-        document.getElementById("play-again").innerHTML ='Please Press F5 to play again'
+      }else{
+        // turn play again id into default statement
+        document.getElementById("play-again").innerHTML ='Please Press F5 to play again';
       }
     </script>
   </body>
